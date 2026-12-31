@@ -1,5 +1,7 @@
 package com.eventhub.tests;
 
+import com.eventhub.config.Config;
+import com.eventhub.config.ConfigReader;
 import io.restassured.response.Response;
 import org.testng.annotations.Test;
 
@@ -9,8 +11,11 @@ import static org.hamcrest.Matchers.equalTo;
 public class HealthTest {
 @Test
     public void healthShouldReturnOkAndDbConnected(){
-        Response resp=given().baseUri("https://api.eventhub.rahulshettyacademy.com/api").when().get("/health")
-                .then().log().ifValidationFails().statusCode(200).body("status",equalTo("ok"))
+    Config config = new ConfigReader();
+        Response resp=given().baseUri(config.baseUrl())
+                .when().get("/health")
+                .then().log().ifValidationFails().statusCode(200)
+                .body("status",equalTo("ok"))
                 .body("dbStatus",equalTo("connected")).extract().response();
 
 }
