@@ -2,6 +2,7 @@ package com.eventhub.tests;
 
 import com.eventhub.config.Config;
 import com.eventhub.config.ConfigReader;
+import com.eventhub.specs.ResponseSpecs;
 import io.restassured.response.Response;
 import org.testng.annotations.Test;
 
@@ -14,7 +15,7 @@ public class HealthTest {
     Config config = new ConfigReader();
         Response resp=given().baseUri(config.baseUrl())
                 .when().get("/health")
-                .then().log().ifValidationFails().statusCode(200)
+                .then().log().ifValidationFails().spec(ResponseSpecs.ok())
                 .body("status",equalTo("ok"))
                 .body("dbStatus",equalTo("connected")).extract().response();
 
