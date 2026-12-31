@@ -1,5 +1,7 @@
 package com.eventhub.tests;
 
+import com.eventhub.config.Config;
+import com.eventhub.config.ConfigReader;
 import com.eventhub.models.request.LoginRequest;
 import com.eventhub.models.response.LoginResponse;
 import org.testng.Assert;
@@ -14,8 +16,9 @@ public class LoginTest {
     @Test
     public void loginShouldSucceedWithValidCredentials(){
         LoginRequest loginRequest= new LoginRequest(email,password);
+        Config config = new ConfigReader();
 
-        LoginResponse resp = given().baseUri("https://api.eventhub.rahulshettyacademy.com/api")
+        LoginResponse resp = given().baseUri(config.baseUrl())
                 .contentType("application/json").body(loginRequest).when().post("/auth/login")
                 .then().statusCode(200).extract().as(LoginResponse.class);
         Assert.assertTrue(resp.isSuccess());
