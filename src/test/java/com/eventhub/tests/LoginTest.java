@@ -43,4 +43,15 @@ public class LoginTest {
         Assert.assertEquals(resp.getError(),expectedError);
 
     }
+    @Test
+    public void loginShouldFailWithEmptyFields(){
+        LoginRequest loginRequest = new LoginRequest("","");
+        AuthService authService = new AuthService();
+        ErrorResponse resp = authService.login(loginRequest).then().statusCode(400)
+                .extract().as(ErrorResponse.class);
+        Assert.assertEquals(resp.getError(),"Validation failed");
+        Assert.assertEquals(resp.getDetails().size(),2);
+        Assert.assertEquals(resp.getDetails().get(0).getMessage(),"A valid email is required");
+        Assert.assertEquals(resp.getDetails().get(1).getMessage(),"Password must be at least 6 characters");
+    }
 }
