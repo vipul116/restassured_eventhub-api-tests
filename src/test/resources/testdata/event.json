@@ -1,0 +1,10 @@
+{
+  "title": "QA Summit",
+  "description": "API testing conference",
+  "category": "Conference",
+  "venue": "Bangalore International Centre",
+  "city": "Bangalore",
+  "price": 1500,
+  "totalSeats": 500,
+  "imageUrl": "https://example.com/banner.jpg"
+}
