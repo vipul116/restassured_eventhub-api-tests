@@ -10,4 +10,10 @@ public class ResponseSpecs {
                 .expectContentType("application/json")
                 .build();
     }
+    public static ResponseSpecification created(){
+        return new ResponseSpecBuilder()
+                .expectStatusCode(201)
+                .expectContentType("application/json")
+                .build();
+    }
 }

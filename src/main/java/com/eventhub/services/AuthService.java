@@ -1,6 +1,7 @@
 package com.eventhub.services;
 
 import com.eventhub.models.request.LoginRequest;
+import com.eventhub.models.request.RegisterRequest;
 import io.restassured.response.Response;
 
 import java.security.Provider;
@@ -13,4 +14,7 @@ public class AuthService extends BaseService {
     public Response login(LoginRequest loginRequest){
         return request().body(loginRequest).when().post("/login");
     }
+   public Response register(RegisterRequest registerRequest){
+        return request().body(registerRequest).when().post("/register");
+   }
 }
