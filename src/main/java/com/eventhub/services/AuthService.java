@@ -17,4 +17,8 @@ public class AuthService extends BaseService {
    public Response register(RegisterRequest registerRequest){
         return request().body(registerRequest).when().post("/register");
    }
+   public Response me(String token){
+        return request().header("Authorization", "Bearer " + token)
+                .when().get("/me");
+   }
 }
