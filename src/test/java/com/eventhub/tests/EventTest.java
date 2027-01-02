@@ -14,7 +14,7 @@ import org.testng.annotations.Test;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 
-public class EventTest {
+public class EventTest extends BaseTest {
     private EventService eventService;
     private EventRequest event;
     private int eventId;

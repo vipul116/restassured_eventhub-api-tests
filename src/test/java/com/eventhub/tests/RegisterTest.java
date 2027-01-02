@@ -9,7 +9,7 @@ import com.eventhub.specs.ResponseSpecs;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public class RegisterTest {
+public class RegisterTest extends BaseTest {
 
     String password = "password@123";
     AuthService authService = new AuthService();

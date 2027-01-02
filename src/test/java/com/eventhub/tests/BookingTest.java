@@ -18,7 +18,7 @@ import java.time.temporal.ChronoUnit;
 
 import static org.hamcrest.Matchers.equalTo;
 
-public class BookingTest {
+public class BookingTest extends BaseTest {
     private EventService eventService;
     private BookingService bookingService;
     private int eventId;
