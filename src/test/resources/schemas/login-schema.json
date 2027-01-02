@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "required": ["success", "token", "user"],
+  "properties": {
+    "success": { "type": "boolean" },
+    "token":   { "type": "string", "minLength": 1 },
+    "user": {
+      "type": "object",
+      "required": ["id", "email"],
+      "properties": {
+        "id":    { "type": "integer" },
+        "email": { "type": "string" }
+      }
+    }
+  }
+}
