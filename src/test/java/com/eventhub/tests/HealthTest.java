@@ -9,7 +9,7 @@ import org.testng.annotations.Test;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
 
-public class HealthTest {
+public class HealthTest extends BaseTest {
 @Test
     public void healthShouldReturnOkAndDbConnected(){
     Config config = new ConfigReader();

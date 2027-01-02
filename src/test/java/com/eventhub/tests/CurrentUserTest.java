@@ -8,7 +8,7 @@ import com.eventhub.specs.ResponseSpecs;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public class CurrentUserTest {
+public class CurrentUserTest extends BaseTest {
     AuthService authService = new AuthService();
 
     @Test

@@ -16,7 +16,7 @@ import org.testng.annotations.Test;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 
-public class LoginTest {
+public class LoginTest extends BaseTest {
     private String email;
     private String password;
 
