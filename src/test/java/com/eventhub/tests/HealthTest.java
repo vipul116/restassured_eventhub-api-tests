@@ -10,7 +10,7 @@ import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
 
 public class HealthTest extends BaseTest {
-@Test
+@Test(groups = "smoke")
     public void healthShouldReturnOkAndDbConnected(){
     Config config = new ConfigReader();
         Response resp=given().baseUri(config.baseUrl())

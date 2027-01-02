@@ -20,7 +20,7 @@ public class LoginTest extends BaseTest {
     private String email;
     private String password;
 
-    @BeforeClass
+    @BeforeClass(alwaysRun = true)
     public void createUser() {
         email = "qa_" + System.currentTimeMillis() + "@example.com";
         password = "Test@12345";   // throwaway test user
@@ -30,7 +30,7 @@ public class LoginTest extends BaseTest {
                 .then().spec(ResponseSpecs.created());
     }
 
-    @Test
+    @Test(groups = "smoke")
     public void loginShouldSucceedWithValidCredentials(){
         LoginRequest loginRequest= new LoginRequest(email,password);
         AuthService authService = new AuthService();

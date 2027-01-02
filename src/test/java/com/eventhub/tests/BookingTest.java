@@ -24,7 +24,7 @@ public class BookingTest extends BaseTest {
     private int eventId;
     private int bookingId;
     private String bookingRef;
-    @BeforeClass
+    @BeforeClass(alwaysRun = true)
     public void setUp() {
         String email = "qa_" + System.currentTimeMillis() + "@example.com";
         String token = new AuthService().register(new RegisterRequest(email, "password@12345"))
@@ -48,9 +48,8 @@ public class BookingTest extends BaseTest {
         return booking;
     }
 
-    @Test
+    @Test(groups = "smoke")
     public void testCreateBooking() {
-        System.out.println("eventId = " + eventId);
 
         BookingResponse response = bookingService.create(booking(eventId, 2))
                 .then().spec(ResponseSpecs.created())
@@ -61,14 +60,14 @@ public class BookingTest extends BaseTest {
         Assert.assertEquals(response.getData().getQuantity(), 2);
         Assert.assertEquals(Double.parseDouble(response.getData().getTotalPrice()), 3000.0);
     }
-    @Test(dependsOnMethods = "testCreateBooking")
+    @Test(groups = "smoke", dependsOnMethods = "testCreateBooking")
     public void GetBookingByIdAndRef(){
         bookingService.getByRef(bookingRef).then().spec(ResponseSpecs.ok())
                 .body("data.bookingRef", equalTo(bookingRef));
         bookingService.getById(bookingId).then().spec(ResponseSpecs.ok())
                 .body("data.id", equalTo(bookingId));
     }
-@Test(dependsOnMethods = "GetBookingByIdAndRef")
+    @Test(groups = "smoke", dependsOnMethods = "GetBookingByIdAndRef")
     public void testCancelBooking(){
         bookingService.cancel(bookingId).then().spec(ResponseSpecs.ok());
         bookingService.getById(bookingId).then().statusCode(404);

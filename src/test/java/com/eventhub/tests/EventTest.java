@@ -19,7 +19,7 @@ public class EventTest extends BaseTest {
     private EventRequest event;
     private int eventId;
 
-    @BeforeClass
+    @BeforeClass(alwaysRun = true)
     public void setUp() {
         // fresh user, so no environment variables are needed
         String email = "qa_" + System.currentTimeMillis() + "@example.com";
@@ -32,7 +32,7 @@ public class EventTest extends BaseTest {
         event = TestDataReader.read("testdata/event.json", EventRequest.class);
         event.setEventDate(Instant.now().plus(30, ChronoUnit.DAYS).toString());
     }
-    @Test
+    @Test(groups = "smoke")
     public void createEvent(){
         EventResponse response = eventService.create(event)
                 .then().spec(ResponseSpecs.created())
