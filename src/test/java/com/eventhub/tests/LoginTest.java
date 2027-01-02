@@ -3,24 +3,39 @@ package com.eventhub.tests;
 import com.eventhub.config.Config;
 import com.eventhub.config.ConfigReader;
 import com.eventhub.models.request.LoginRequest;
+import com.eventhub.models.request.RegisterRequest;
 import com.eventhub.models.response.ErrorResponse;
 import com.eventhub.models.response.LoginResponse;
 import com.eventhub.services.AuthService;
 import com.eventhub.specs.RequestSpecs;
 import com.eventhub.specs.ResponseSpecs;
 import org.testng.Assert;
+import org.testng.annotations.BeforeClass;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+
 public class LoginTest {
-    String email=System.getenv("EVENTHUB_EMAIL");
-    String password=System.getenv("EVENTHUB_PASSWORD");
+    private String email;
+    private String password;
+
+    @BeforeClass
+    public void createUser() {
+        email = "qa_" + System.currentTimeMillis() + "@example.com";
+        password = "Test@12345";   // throwaway test user
+
+        new AuthService()
+                .register(new RegisterRequest(email, password))
+                .then().spec(ResponseSpecs.created());
+    }
 
     @Test
     public void loginShouldSucceedWithValidCredentials(){
         LoginRequest loginRequest= new LoginRequest(email,password);
         AuthService authService = new AuthService();
         LoginResponse resp = authService.login(loginRequest).then().spec(ResponseSpecs.ok())
+                .body(matchesJsonSchemaInClasspath("schemas/login-schema.json"))
         .extract().as(LoginResponse.class);
         Assert.assertTrue(resp.getUser().getId()>0);
         Assert.assertEquals(resp.getUser().getEmail(),email);
